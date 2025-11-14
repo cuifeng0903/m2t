@@ -1,0 +1,12 @@
+!pip install -q openai-whisper
+import whisper
+from google.colab import files
+
+# ファイルアップロード
+uploaded = files.upload()
+filename = list(uploaded.keys())[0]
+
+# 文字起こし
+model = whisper.load_model("medium")
+result = model.transcribe(filename, language="ja")
+print(result["text"])
